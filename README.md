@@ -11,6 +11,21 @@ Sessions accumulate and the list only grows. The harness ships *archive*, which 
 
 Nothing is deleted. There is no delete path in the code — not disabled, absent.
 
+## Before and after
+
+A session list only grows. Shelving is the way back out that keeps everything.
+
+| Before | After |
+|---|---|
+| ![A sidebar with two visible sessions above a "Show 63 more sessions" line](docs/shot-before.png) | ![The same sidebar with three recent sessions and the Library button at its foot](docs/shot-after.png) |
+| *Sixty-three sessions below the fold.* | *Three left, and the rest on the shelf.* |
+
+What is on the shelf — date, size, and a `stub` tag for every entry:
+
+![The Library panel listing shelved sessions, each with a Restore button](docs/shot-shelf.png)
+
+*Screenshots use sample session names. The interface, dates, sizes and tags are real.*
+
 ## Install
 
 No build step, no dependencies.
