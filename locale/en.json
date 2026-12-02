@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Library",
+    "description": "Shelve a session instead of deleting it, and take it back any time. The session folder moves out of the harness store, a stub entry is filed in the catalogue, and one line is written to shelved.jsonl. There is no delete path in the plugin.",
+    "detail": "docs/DETAIL.md"
+  }
+}

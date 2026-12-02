@@ -1,0 +1,43 @@
+{
+  "name": "dsh-library-shelf",
+  "version": "1.0.0",
+  "description": "Shelve a DSH session instead of deleting it, and take it back any time.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Chris Bell",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/B7777-c/dsh-library-shelf.git"
+  },
+  "homepage": "https://github.com/B7777-c/dsh-library-shelf#readme",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "sessions",
+    "archive"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "shelf.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  }
+}
