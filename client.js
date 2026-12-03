@@ -245,7 +245,6 @@ window.__ModuleLoader__.load({
       return h(
         React.Fragment,
         null,
-        h('style', null, CSS),
         h('div', { className: 'ls-scrim', onClick: close }),
         h(
           'div',
@@ -315,6 +314,26 @@ window.__ModuleLoader__.load({
     return {
       inject: ['slots'],
       apply(ctx) {
+        // One stylesheet for the whole plugin, mounted while the plugin is
+        // loaded. Rendering it inside the panel was a bug: the foot button and
+        // the row action then fell back to the browser's default button chrome
+        // whenever the panel was closed.
+        if (typeof ctx.effect === 'function') {
+          ctx.effect(() => {
+            const sheet = document.createElement('style')
+            sheet.setAttribute('data-library-shelf', '')
+            sheet.textContent = CSS
+            document.head.appendChild(sheet)
+            return () => sheet.remove()
+          })
+        } else {
+          // Older client contexts: mount for the page's lifetime rather than
+          // render an unstyled default button.
+          const sheet = document.createElement('style')
+          sheet.setAttribute('data-library-shelf', '')
+          sheet.textContent = CSS
+          document.head.appendChild(sheet)
+        }
         const seats = [
           ['shell.overlay', { name: 'shell.overlay', id: 'library-panel', order: 900 }, Panel],
           ['sidebar.footer.action', { name: 'sidebar.footer.action', id: 'library-open', order: 10 }, FootButton],
