@@ -99,6 +99,12 @@ Built and verified against DeepSeek Harness **0.2 preview** on Windows.
 
 The manifest declares no `engines.dsh` range and imports nothing from `@deepseek-ai/*`. The shelf, the catalogue and the log depend only on `node:fs` and the store's directory shape, so a breaking UI change costs a re-point of the three slot seats — `sidebar.workspaces.session.row.action`, `sidebar.footer.action`, `shell.overlay` — and a store change is reported by `doctor`.
 
+Every condition it needs, and what to change when your install differs — a different harness home, no catalogue, another OS, a store that moved — is in **[docs/ADAPTING.md](docs/ADAPTING.md)**. Start with:
+
+```bash
+node shelf.mjs doctor
+```
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
